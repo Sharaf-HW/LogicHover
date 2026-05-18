@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>LogicHover</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div id="header">
+    <h2>⚡ LogicHover</h2>
+    <p class="tagline">AI Text Assistant · Powered by Gemma 4</p>
+  </div>
+
+  <div id="status-section">
+    <div id="status-dot" class="dot red"></div>
+    <span id="status-text">Checking backend...</span>
+  </div>
+
+  <div id="upload-section">
+    <label for="doc-input">Upload Document for Context</label>
+    <textarea id="doc-input" placeholder="Paste your document text here..." rows="6"></textarea>
+    <button id="upload-btn">Upload Document</button>
+    <button id="reset-btn">Reset Index</button>
+    <p id="upload-result"></p>
+  </div>
+
+  <div id="footer">LogicHover v1.0</div>
+
+  <script>
+    const BASE = "http://localhost:8000";
+
+    fetch(BASE + "/")
+      .then(r => r.json())
+      .then(() => {
+        document.getElementById("status-dot").className = "dot green";
+        document.getElementById("status-text").textContent = "Backend Connected ✓";
+      })
+      .catch(() => {
+        document.getElementById("status-dot").className = "dot red";
+        document.getElementById("status-text").textContent = "Backend Offline ✗";
+      });
+
+    document.getElementById("upload-btn").addEventListener("click", async () => {
+      const text   = document.getElementById("doc-input").value.trim();
+      const result = document.getElementById("upload-result");
+      if (!text) { result.textContent = "⚠️ Please paste some text first."; return; }
+      result.textContent = "Uploading...";
+      try {
+        const r = await fetch(BASE + "/api/upload-document", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text })
+        });
+        const data = await r.json();
+        result.textContent = r.ok
+          ? "✅ " + data.chunks_indexed + " chunks indexed"
+          : "❌ " + data.detail;
+      } catch (e) {
+        result.textContent = "❌ Cannot reach backend.";
+      }
+    });
+
+    document.getElementById("reset-btn").addEventListener("click", async () => {
+      const result = document.getElementById("upload-result");
+      result.textContent = "Resetting...";
+      try {
+        const r = await fetch(BASE + "/api/reset-index", { method: "POST" });
+        result.textContent = r.ok ? "✅ Index reset successfully" : "❌ Reset failed";
+      } catch (e) {
+        result.textContent = "❌ Cannot reach backend.";
+      }
+    });
+  </script>
+</body>
+</html>

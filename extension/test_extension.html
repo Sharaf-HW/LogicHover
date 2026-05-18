@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LogicHover — Extension Test Page (Mock SSE)</title>
+    <link rel="stylesheet" href="content.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+            padding: 40px;
+            background: #f5f7fa;
+            color: #1a1a2e;
+        }
+        .test-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .test-header h1 {
+            font-size: 22px;
+            color: #0f3460;
+            margin-bottom: 6px;
+        }
+        .test-header p {
+            font-size: 13px;
+            color: #666;
+        }
+        .test-content {
+            max-width: 700px;
+            margin: 0 auto 30px auto;
+            background: white;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-radius: 10px;
+            line-height: 1.7;
+        }
+        .test-controls {
+            max-width: 700px;
+            margin: 0 auto 24px auto;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .test-controls button {
+            background: #0f3460;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 16px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .test-controls button:hover { background: #1a1a2e; }
+        .test-controls button.secondary {
+            background: #f0f4ff;
+            color: #0f3460;
+            border: 1px solid #c5d5f5;
+        }
+        .test-controls button.secondary:hover { background: #dce8ff; }
+
+        /* Mock result card — positioned statically for testing */
+        #mock-card {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        #mock-card #lh-result-card {
+            position: static !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            max-height: 500px !important;
+            margin: 0 auto;
+        }
+        .test-log {
+            max-width: 700px;
+            margin: 20px auto;
+            background: #1a1a2e;
+            color: #a8d5a2;
+            padding: 14px;
+            border-radius: 8px;
+            font-family: ui-monospace, monospace;
+            font-size: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="test-header">
+    <h1>🧪 LogicHover Extension Tester</h1>
+    <p>Mock SSE mode — validates live Markdown rendering and secondary actions without a real backend.</p>
+</div>
+
+<div class="test-content">
+    <h2>Sample Text</h2>
+    <p id="target-paragraph">
+        RTL synthesis converts HDL code into a gate-level netlist using standard cells from a PDK.
+        Timing closure ensures all signals propagate within one clock period.
+        A setup violation occurs when data arrives too late at a flip-flop after the setup time window.
+        A hold violation happens when data changes too early before the hold time expires.
+        The critical path is the longest combinational path determining maximum operating frequency.
+    </p>
+</div>
+
+<div class="test-controls">
+    <button onclick="runMockStream('explain')">▶ Mock Explain</button>
+    <button onclick="runMockStream('simplify')">▶ Mock Simplify</button>
+    <button onclick="runMockStream('summarize')">▶ Mock Summarize</button>
+    <button onclick="runMockStream('translate')">▶ Mock Translate</button>
+    <button class="secondary" onclick="runMockStream('more_details')">More Details</button>
+    <button class="secondary" onclick="runMockStream('give_example')">Give Example</button>
+    <button class="secondary" onclick="runLiveStream('explain')">🔴 Live Explain</button>
+</div>
+
+<div id="mock-card"></div>
+<div class="test-log" id="test-log">Ready.</div>
+
+<!-- Load marked.js and DOMPurify for rendering -->
+<script src="marked.min.js"></script>
+<script src="purify.min.js"></script>
+
+<script>
+// ── Mock SSE data for each action ────────────────────────────────────────────
+const MOCK_STREAMS = {
+    explain: [
+        "## What is ",
+        "RTL Synthesis?\n\n",
+        "RTL (Register-Transfer Level) synthesis is the **automated process** of ",
+        "converting high-level hardware description language (HDL) code — such as ",
+        "Verilog or VHDL — into a gate-level netlist.\n\n",
+        "### Why It Matters\n\n",
+        "- **Bridges abstraction gap**: Transforms behavioral descriptions into ",
+        "physical logic gates\n",
+        "- **Enables optimization**: The synthesis tool applies timing, area, and ",
+        "power optimizations automatically\n",
+        "- **PDK integration**: Maps to standard cells from a specific Process ",
+        "Design Kit (PDK)\n\n",
+        "### Example\n\n",
+        "```verilog\nalways @(posedge clk)\n",
+        "  if (reset) q <= 0;\n",
+        "  else q <= d;\n```\n\n",
+        "This simple flip-flop description gets synthesized into a `DFFR` cell ",
+        "from the target library.\n\n",
+        "### Key Insight\n\n",
+        "**Timing closure** is the most critical post-synthesis challenge — every ",
+        "signal path must meet setup and hold constraints within the target clock period.",
+    ],
+    simplify: [
+        "RTL synthesis is a process ",
+        "that automatically converts hardware code into a circuit diagram ",
+        "made of basic logic gates. ",
+        "Think of it like a compiler, ",
+        "but instead of creating a program, ",
+        "it creates a physical chip design. ",
+        "The tool picks the right components from a library ",
+        "and makes sure everything runs fast enough.",
+    ],
+    summarize: [
+        "• **RTL synthesis** transforms HDL code into optimized gate-level netlists ",
+        "using standard cell libraries from a PDK\n\n",
+        "• **Timing closure** is the critical verification step ensuring all signal ",
+        "paths meet setup/hold constraints within the clock period\n\n",
+        "• **The critical path** — the longest combinational delay — determines the ",
+        "maximum operating frequency of the entire design",
+    ],
+    translate: [
+        "يقوم تركيب RTL بتحويل ",
+        "كود HDL إلى قائمة بوابات ",
+        "على مستوى البوابات باستخدام خلايا قياسية ",
+        "من مجموعة تصميم العملية (PDK). ",
+        "يضمن إغلاق التوقيت ",
+        "أن جميع الإشارات تنتشر ",
+        "خلال فترة ساعة واحدة.",
+    ],
+    more_details: [
+        "### Deeper Technical Details\n\n",
+        "**Setup violation** occurs specifically when the data signal arrives at the ",
+        "flip-flop input *after* the setup time (`T_setup`) window relative to the ",
+        "clock edge.\n\n",
+        "The mathematical constraint is:\n\n",
+        "```\nT_clk > T_cq + T_comb + T_setup\n```\n\n",
+        "Where:\n",
+        "- `T_clk` = clock period\n",
+        "- `T_cq` = clock-to-output delay of the launching flip-flop\n",
+        "- `T_comb` = combinational logic delay\n",
+        "- `T_setup` = setup time of the capturing flip-flop\n\n",
+        "**Edge case**: Multi-cycle paths may have relaxed timing constraints ",
+        "using `set_multicycle_path` SDC commands.",
+    ],
+    give_example: [
+        "### Practical Example: Setup Violation\n\n",
+        "Consider a 500 MHz design (2ns clock period):\n\n",
+        "- Launching FF `T_cq` = 0.15ns\n",
+        "- Combinational logic delay = 1.7ns\n",
+        "- Capturing FF `T_setup` = 0.2ns\n\n",
+        "**Total path delay**: 0.15 + 1.7 + 0.2 = **2.05ns** > 2.0ns\n\n",
+        "This path violates setup timing by **50ps** (negative slack). ",
+        "The fix: insert a buffer, restructure logic, or reduce clock speed.",
+    ],
+};
+
+const log = document.getElementById("test-log");
+function addLog(msg) {
+    log.textContent += "\n" + msg;
+    log.scrollTop = log.scrollHeight;
+}
+
+// ── Build a mock result card (same structure as content.js) ──────────────────
+function buildMockCard(action) {
+    const container = document.getElementById("mock-card");
+    container.innerHTML = "";
+
+    const card = document.createElement("div");
+    card.id = "lh-result-card";
+
+    const header = document.createElement("div");
+    header.id = "lh-card-header";
+
+    const labels = {
+        explain: "⚡ Explain", simplify: "🔤 Simplify",
+        summarize: "📋 Summarize", translate: "🌐 Translate",
+        more_details: "🔍 More Details", give_example: "💡 Example",
+    };
+    const label = document.createElement("span");
+    label.id = "lh-action-label";
+    label.textContent = labels[action] || "⚡ " + action;
+
+    const closeBtn = document.createElement("button");
+    closeBtn.id = "lh-close-btn";
+    closeBtn.textContent = "×";
+    closeBtn.onclick = () => container.innerHTML = "";
+
+    header.appendChild(label);
+    header.appendChild(closeBtn);
+
+    const responseText = document.createElement("div");
+    responseText.id = "lh-response-text";
+
+    const spinner = document.createElement("div");
+    spinner.id = "lh-spinner";
+    spinner.style.display = "block";
+
+    const secondary = document.createElement("div");
+    secondary.id = "lh-secondary-actions";
+    secondary.style.display = "none";
+
+    ["More details", "Give example", "Ask follow-up"].forEach(lbl => {
+        const btn = document.createElement("button");
+        btn.textContent = lbl;
+        btn.onclick = () => {
+            const key = lbl === "More details" ? "more_details" : lbl === "Give example" ? "give_example" : "followup";
+            runMockStream(key);
+        };
+        secondary.appendChild(btn);
+    });
+
+    card.appendChild(header);
+    card.appendChild(responseText);
+    card.appendChild(spinner);
+    card.appendChild(secondary);
+    container.appendChild(card);
+
+    return { responseText, spinner, secondary };
+}
+
+// ── Balance code fences for mid-stream markdown ─────────────────────────────
+function balanceCodeFences(text) {
+    const matches = text.match(/```/g);
+    if (matches && matches.length % 2 !== 0) return text + "\n```";
+    return text;
+}
+
+function renderMarkdown(container, text) {
+    const card = document.getElementById("lh-result-card");
+    const wasAtBottom = card
+        ? (card.scrollHeight - card.scrollTop - card.clientHeight < 30)
+        : true;
+
+    while (container.firstChild) container.removeChild(container.firstChild);
+    try {
+        const balanced = balanceCodeFences(text);
+        const rawHtml = marked.parse(balanced, { breaks: true, gfm: true });
+        const cleanFrag = DOMPurify.sanitize(rawHtml, { RETURN_DOM_FRAGMENT: true });
+        container.appendChild(cleanFrag);
+    } catch (_) {
+        container.appendChild(document.createTextNode(text));
+    }
+
+    if (card && wasAtBottom) card.scrollTop = card.scrollHeight;
+}
+
+// ── Mock streaming — simulates token-by-token SSE ───────────────────────────
+async function runMockStream(action) {
+    const chunks = MOCK_STREAMS[action];
+    if (!chunks) {
+        addLog(`No mock data for action: ${action}`);
+        return;
+    }
+
+    const { responseText, spinner, secondary } = buildMockCard(action);
+    addLog(`▶ Starting mock stream: ${action} (${chunks.length} chunks)`);
+
+    let accumulated = "";
+    const startTime = performance.now();
+
+    for (let i = 0; i < chunks.length; i++) {
+        accumulated += chunks[i];
+        spinner.style.display = "none";
+        renderMarkdown(responseText, accumulated);
+        addLog(`  chunk ${i+1}/${chunks.length}: +${chunks[i].length} chars (${accumulated.length} total)`);
+        await new Promise(r => setTimeout(r, 60 + Math.random() * 80)); // Simulate network jitter
+    }
+
+    secondary.style.display = "flex";
+    const elapsed = ((performance.now() - startTime) / 1000).toFixed(2);
+    addLog(`✅ ${action} complete: ${accumulated.length} chars in ${elapsed}s`);
+}
+
+// ── Live streaming — connects to the real backend ───────────────────────────
+async function runLiveStream(action) {
+    const { responseText, spinner, secondary } = buildMockCard(action);
+    const text = document.getElementById("target-paragraph").textContent.trim();
+    addLog(`🔴 Starting LIVE stream: ${action}`);
+
+    let accumulated = "";
+    let chunkCount = 0;
+    const startTime = performance.now();
+
+    try {
+        const resp = await fetch("http://localhost:8000/api/analyze", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ selected_text: text, action: action }),
+        });
+
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+
+        const reader = resp.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+
+        while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+
+            buffer += decoder.decode(value, { stream: true });
+            let boundary;
+            while ((boundary = buffer.indexOf("\n\n")) !== -1) {
+                const eventBlock = buffer.slice(0, boundary);
+                buffer = buffer.slice(boundary + 2);
+
+                for (const line of eventBlock.split("\n")) {
+                    if (!line.startsWith("data:")) continue;
+                    try {
+                        const parsed = JSON.parse(line.slice(5).trim());
+                        if (parsed.type === "chunk") {
+                            chunkCount++;
+                            spinner.style.display = "none";
+                            accumulated += parsed.content;
+                            renderMarkdown(responseText, accumulated);
+                            if (chunkCount <= 5 || chunkCount % 5 === 0) {
+                                const t = ((performance.now() - startTime) / 1000).toFixed(2);
+                                addLog(`  chunk ${chunkCount}: +${parsed.content.length} chars @ ${t}s`);
+                            }
+                        } else if (parsed.type === "done") {
+                            secondary.style.display = "flex";
+                            renderMarkdown(responseText, accumulated);
+                        } else if (parsed.type === "status") {
+                            if (!accumulated) responseText.textContent = parsed.content;
+                            addLog(`  status: ${parsed.content}`);
+                        }
+                    } catch (_) {}
+                }
+            }
+        }
+    } catch (err) {
+        spinner.style.display = "none";
+        responseText.textContent = "⚠️ " + err.message;
+        addLog(`❌ Error: ${err.message}`);
+        return;
+    }
+
+    const elapsed = ((performance.now() - startTime) / 1000).toFixed(2);
+    addLog(`✅ LIVE ${action}: ${accumulated.length} chars, ${chunkCount} chunks in ${elapsed}s`);
+}
+</script>
+
+</body>
+</html>

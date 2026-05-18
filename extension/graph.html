@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>LogicHover Knowledge Graph</title>
+    <style>
+        body { margin: 0; padding: 0; background: #1a1a2e; color: #e2e8f0; font-family: system-ui, sans-serif; overflow: hidden; }
+        #lh-graph-container { width: 100vw; height: 100vh; }
+        #lh-graph-overlay {
+            position: fixed; top: 16px; left: 16px; background: rgba(22,33,62,0.9);
+            padding: 16px; border-radius: 8px; border: 1px solid #0f3460;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5); z-index: 10; max-width: 300px;
+        }
+        h1 { margin: 0 0 8px 0; font-size: 16px; color: #22c55e; }
+        p { margin: 0; font-size: 13px; color: #8899bb; }
+        .node text { font-size: 12px; fill: #e2e8f0; pointer-events: none; }
+        .link { stroke: #0f3460; stroke-opacity: 0.6; stroke-width: 2px; }
+        .link-label { font-size: 10px; fill: #8899bb; pointer-events: none; }
+    </style>
+</head>
+<body>
+    <div id="lh-graph-overlay">
+        <h1>Research Knowledge Graph</h1>
+        <p id="lh-graph-status">Extracting entities and relationships from your session memory...</p>
+    </div>
+    <div id="lh-graph-container"></div>
+    <script src="d3.v7.min.js"></script>
+    <script src="graph.js"></script>
+</body>
+</html>

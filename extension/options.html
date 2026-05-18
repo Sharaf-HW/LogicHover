@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LogicHover Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img src="icon.png" alt="LogicHover Logo" id="logo" onerror="this.style.display='none'">
+      <h1>LogicHover Settings</h1>
+      <p>Configure how your AI assistant analyzes and explains content.</p>
+    </header>
+
+    <main>
+      <section class="settings-section">
+        <div class="section-header">
+          <h2>Default AI Behavior</h2>
+          <p>Controls how LogicHover explains and analyzes content.</p>
+        </div>
+        <div class="options-group" id="user-type-group">
+          <label class="option-card">
+            <input type="radio" name="userType" value="student">
+            <div class="card-content">
+              <span class="icon">🎓</span>
+              <span class="title">Student</span>
+            </div>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="userType" value="researcher">
+            <div class="card-content">
+              <span class="icon">🧪</span>
+              <span class="title">Researcher</span>
+            </div>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="userType" value="developer">
+            <div class="card-content">
+              <span class="icon">👨‍💻</span>
+              <span class="title">Developer</span>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <section class="settings-section">
+        <div class="section-header">
+          <h2>Explanation Depth</h2>
+          <p>Controls explanation complexity and technical depth.</p>
+        </div>
+        <div class="options-group" id="user-level-group">
+          <label class="option-card compact">
+            <input type="radio" name="userLevel" value="beginner">
+            <div class="card-content">
+              <span class="title">Beginner</span>
+            </div>
+          </label>
+          <label class="option-card compact">
+            <input type="radio" name="userLevel" value="intermediate">
+            <div class="card-content">
+              <span class="title">Intermediate</span>
+            </div>
+          </label>
+          <label class="option-card compact">
+            <input type="radio" name="userLevel" value="advanced">
+            <div class="card-content">
+              <span class="title">Advanced</span>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <section class="preview-section">
+        <h2>Preview</h2>
+        <div class="preview-card" id="preview-text">
+          Select a mode and level to see a preview of how LogicHover will respond.
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast">Settings saved automatically</div>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

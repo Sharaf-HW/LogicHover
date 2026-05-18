@@ -1,0 +1,451 @@
+/* ── LogicHover — Content Styles ─────────────────────────────────────────────
+   Premium markdown typography for streaming AI responses.
+   Designed for readability within a fixed-position overlay card. */
+
+/* ── Toolbar ─────────────────────────────────────────────────────────────── */
+#lh-toolbar {
+    position: fixed;
+    background: #1a1a2e;
+    border-radius: 8px;
+    padding: 6px 8px;
+    display: flex;
+    gap: 6px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+    z-index: 2147483647;
+    animation: lhFadeIn 0.15s ease;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+#lh-toolbar button {
+    background: #16213e;
+    color: #ffffff;
+    border: 1px solid #0f3460;
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+    white-space: nowrap;
+}
+#lh-toolbar button:hover { background: #0f3460; transform: translateY(-1px); }
+#lh-toolbar button:active { transform: translateY(0); }
+
+/* ── Result Card ─────────────────────────────────────────────────────────── */
+#lh-result-card {
+    position: fixed;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 16px;
+    width: 420px;
+    max-height: 400px;
+    overflow-y: auto;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.22), 0 2px 8px rgba(0,0,0,0.08);
+    z-index: 2147483647;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #1a1a2e;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    animation: lhFadeIn 0.15s ease;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+/* Scrollbar styling */
+#lh-result-card::-webkit-scrollbar { width: 5px; }
+#lh-result-card::-webkit-scrollbar-track { background: transparent; }
+#lh-result-card::-webkit-scrollbar-thumb { background: #c5d5f5; border-radius: 3px; }
+
+/* ── Card Header ─────────────────────────────────────────────────────────── */
+#lh-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #eef2f7;
+}
+
+#lh-action-label { font-weight: 600; font-size: 13px; color: #0f3460; }
+
+#lh-close-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #bbb;
+    padding: 0;
+    line-height: 1;
+    transition: color 0.15s;
+}
+#lh-close-btn:hover { color: #333; }
+
+/* ── Response Text Container ─────────────────────────────────────────────── */
+#lh-response-text {
+    color: #1a1a2e;
+    word-break: break-word;
+    min-height: 20px;
+    /* Ensure all markdown elements inside inherit proper box model */
+}
+#lh-response-text > *:first-child { margin-top: 0; }
+#lh-response-text > *:last-child { margin-bottom: 0; }
+
+/* ── Secondary Actions ───────────────────────────────────────────────────── */
+#lh-secondary-actions {
+    margin-top: 12px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    border-top: 1px solid #eef2f7;
+    padding-top: 10px;
+}
+
+#lh-secondary-actions button {
+    background: #f0f4ff;
+    color: #0f3460;
+    border: 1px solid #c5d5f5;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 11px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s, transform 0.1s;
+}
+#lh-secondary-actions button:hover { background: #dce8ff; transform: translateY(-1px); }
+
+/* ── Follow-up Input ─────────────────────────────────────────────────────── */
+#lh-followup-container { margin-top: 10px; display: flex; gap: 6px; }
+
+#lh-followup-input {
+    flex: 1;
+    border: 1px solid #c5d5f5;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-family: inherit;
+    color: #1a1a2e;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+#lh-followup-input:focus {
+    border-color: #0f3460;
+    box-shadow: 0 0 0 2px rgba(15, 52, 96, 0.12);
+}
+
+#lh-followup-send {
+    background: #1a1a2e;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+#lh-followup-send:hover { background: #0f3460; }
+
+/* ── Spinner ─────────────────────────────────────────────────────────────── */
+#lh-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #eee;
+    border-top-color: #0f3460;
+    border-radius: 50%;
+    animation: lhSpin 0.8s linear infinite;
+    margin: 12px auto;
+    display: none;
+}
+
+@keyframes lhFadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes lhSpin { to { transform: rotate(360deg); } }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Markdown Typography — polished rendering for AI-generated content
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Headings ────────────────────────────────────────────────────────────── */
+#lh-response-text h1,
+#lh-response-text h2,
+#lh-response-text h3,
+#lh-response-text h4 {
+    color: #0f3460;
+    font-weight: 700;
+    line-height: 1.35;
+    margin-top: 16px;
+    margin-bottom: 8px;
+}
+#lh-response-text h1 {
+    font-size: 17px;
+    border-bottom: 2px solid #eef2f7;
+    padding-bottom: 6px;
+}
+#lh-response-text h2 {
+    font-size: 15px;
+    border-bottom: 1px solid #eef2f7;
+    padding-bottom: 4px;
+}
+#lh-response-text h3 { font-size: 14px; }
+#lh-response-text h4 { font-size: 13px; font-weight: 600; color: #2c3e6b; }
+
+/* ── Paragraphs ──────────────────────────────────────────────────────────── */
+#lh-response-text p {
+    margin: 0 0 12px 0;
+    line-height: 1.7;
+}
+
+/* ── Lists ────────────────────────────────────────────────────────────────── */
+#lh-response-text ul,
+#lh-response-text ol {
+    margin: 4px 0 12px 0;
+    padding-left: 22px;
+}
+#lh-response-text ul { list-style-type: disc; }
+#lh-response-text ol { list-style-type: decimal; }
+#lh-response-text ul ul { list-style-type: circle; margin-bottom: 4px; }
+#lh-response-text ol ol { list-style-type: lower-alpha; margin-bottom: 4px; }
+
+#lh-response-text li {
+    margin-bottom: 5px;
+    line-height: 1.6;
+}
+#lh-response-text li:last-child { margin-bottom: 0; }
+#lh-response-text li > p { margin-bottom: 4px; }
+
+/* ── Inline Code ─────────────────────────────────────────────────────────── */
+#lh-response-text code {
+    background: #f0f4ff;
+    color: #c41e3a;
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.87em;
+    word-break: break-word;
+}
+
+/* ── Code Blocks ─────────────────────────────────────────────────────────── */
+#lh-response-text pre {
+    background: #1a1a2e;
+    color: #e2e8f0;
+    padding: 12px 14px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 8px 0 14px 0;
+    border: 1px solid rgba(255,255,255,0.06);
+}
+#lh-response-text pre code {
+    background: none;
+    color: inherit;
+    padding: 0;
+    border-radius: 0;
+    font-size: inherit;
+    word-break: normal;
+}
+
+/* ── Blockquotes ─────────────────────────────────────────────────────────── */
+#lh-response-text blockquote {
+    border-left: 3px solid #0f3460;
+    margin: 8px 0 12px 0;
+    padding: 8px 12px;
+    color: #4a5568;
+    font-style: italic;
+    background: #f8f9fb;
+    border-radius: 0 6px 6px 0;
+}
+#lh-response-text blockquote p { margin-bottom: 4px; }
+#lh-response-text blockquote p:last-child { margin-bottom: 0; }
+
+/* ── Strong / Bold ───────────────────────────────────────────────────────── */
+#lh-response-text strong {
+    font-weight: 600;
+    color: #1a1a2e;
+}
+
+/* ── Emphasis / Italic ───────────────────────────────────────────────────── */
+#lh-response-text em {
+    font-style: italic;
+    color: #4a5568;
+}
+
+/* ── Horizontal Rule ─────────────────────────────────────────────────────── */
+#lh-response-text hr {
+    border: none;
+    border-top: 1px solid #eef2f7;
+    margin: 14px 0;
+}
+
+/* ── Tables ───────────────────────────────────────────────────────────────── */
+#lh-response-text table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px 0;
+    font-size: 13px;
+}
+#lh-response-text th,
+#lh-response-text td {
+    border: 1px solid #e2e8f0;
+    padding: 6px 10px;
+    text-align: left;
+}
+#lh-response-text th {
+    background: #f0f4ff;
+    font-weight: 600;
+    color: #0f3460;
+}
+#lh-response-text tr:nth-child(even) td { background: #fafbfc; }
+
+/* ── Links ────────────────────────────────────────────────────────────────── */
+#lh-response-text a {
+    color: #0f3460;
+    text-decoration: underline;
+    text-decoration-color: #c5d5f5;
+    transition: text-decoration-color 0.15s;
+}
+#lh-response-text a:hover { text-decoration-color: #0f3460; }
+
+/* ── Prompts 1-9 UI Components ───────────────────────────────────────────── */
+
+/* Prompt 1: Learning Modes */
+.lh-toolbar-section-label {
+    display: block;
+    color: #8899bb;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+}
+.lh-toolbar-separator {
+    border-top: 1px solid #0f3460;
+    margin: 6px 0;
+}
+/* Prompt 4: Research Paper Row */
+.lh-research-row {
+    display: flex;
+    margin-top: 6px;
+}
+.lh-research-btn, .lh-citation-analyze-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #0f3460, #16213e) !important;
+    border: 1px solid #22c55e !important;
+    color: #22c55e !important;
+    font-size: 12px !important;
+    padding: 8px !important;
+    border-radius: 6px;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.lh-research-btn:hover, .lh-citation-analyze-btn:hover {
+    background: #0f3460 !important;
+    box-shadow: 0 0 8px rgba(34,197,94,0.3);
+}
+
+/* Prompt 5: Compare Indicator */
+.lh-compare-indicator {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 28px;
+    background: #0f3460;
+    color: #22c55e;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    z-index: 2147483646;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+.lh-compare-cancel {
+    cursor: pointer;
+    color: #e2e8f0;
+    font-size: 13px;
+    line-height: 1;
+}
+
+/* Prompt 6 & 7: Highlights and Memory */
+.lh-highlight-badge {
+    background: #22c55e;
+    color: #1a1a2e;
+    border-radius: 10px;
+    font-size: 10px;
+    padding: 2px 6px;
+    cursor: pointer;
+}
+.lh-toast {
+    position: fixed;
+    bottom: 40px;
+    right: 16px;
+    background: #0f3460;
+    color: #22c55e;
+    border: 1px solid #22c55e;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 12px;
+    animation: lhFadeInOut 2.5s ease forwards;
+    z-index: 2147483647;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+@keyframes lhFadeInOut {
+    0% { opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { opacity: 0; }
+}
+.lh-highlight-panel, .lh-memory-panel {
+    border-top: 1px solid #0f3460;
+    max-height: 200px;
+    overflow-y: auto;
+    padding: 6px;
+    background: #1a1a2e;
+    margin-top: 6px;
+    border-radius: 0 0 8px 8px;
+}
+.lh-highlight-item {
+    font-size: 11px;
+    padding: 4px 8px;
+    border-bottom: 1px solid #0f3460;
+    color: #e2e8f0;
+}
+.lh-review-panel {
+    padding: 8px;
+    border-top: 1px solid #0f3460;
+    background: #1a1a2e;
+    margin-top: 6px;
+    border-radius: 0 0 8px 8px;
+}
+.lh-review-topic-input {
+    width: 100%;
+    background: #0f3460;
+    color: #e2e8f0;
+    border: 1px solid #8899bb;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 11px;
+    margin-bottom: 6px;
+    box-sizing: border-box;
+}
+.lh-memory-footer {
+    font-size: 10px;
+    color: #8899bb;
+    text-align: center;
+    padding: 4px;
+    border-top: 1px solid #0f3460;
+    margin-top: 8px;
+}
+
+/* Prompt 8: Citation Toolbar */
+.lh-citation-header {
+    background: linear-gradient(135deg, #0f3460, #16213e);
+    border-bottom: 1px solid #22c55e;
+    padding: 4px 8px;
+    font-size: 10px;
+    color: #22c55e;
+    text-align: center;
+}

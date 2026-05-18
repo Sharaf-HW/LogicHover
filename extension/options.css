@@ -1,0 +1,147 @@
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #1a1a2e;
+  color: #e2e8f0;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.container {
+  width: 100%;
+  max-width: 600px;
+  padding: 40px 20px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+header h1 {
+  color: #22c55e;
+  margin: 10px 0 5px 0;
+  font-size: 28px;
+}
+
+header p {
+  color: #8899bb;
+  margin: 0;
+  font-size: 15px;
+}
+
+.settings-section {
+  background: #16213e;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+  border: 1px solid #0f3460;
+}
+
+.section-header h2 {
+  margin: 0 0 4px 0;
+  font-size: 18px;
+  color: #e2e8f0;
+}
+
+.section-header p {
+  margin: 0 0 16px 0;
+  font-size: 14px;
+  color: #8899bb;
+}
+
+.options-group {
+  display: flex;
+  gap: 12px;
+}
+
+.option-card {
+  flex: 1;
+  position: relative;
+  cursor: pointer;
+}
+
+.option-card input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.card-content {
+  background: #1a1a2e;
+  border: 2px solid #0f3460;
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.compact .card-content {
+  padding: 12px;
+}
+
+.icon {
+  font-size: 24px;
+}
+
+.title {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.option-card input:checked ~ .card-content {
+  border-color: #22c55e;
+  background: rgba(34, 197, 94, 0.1);
+}
+
+.option-card:hover .card-content {
+  border-color: #22c55e;
+}
+
+.preview-section {
+  margin-top: 32px;
+}
+
+.preview-section h2 {
+  font-size: 16px;
+  color: #8899bb;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.preview-card {
+  background: #16213e;
+  border-left: 4px solid #22c55e;
+  padding: 20px;
+  border-radius: 4px 8px 8px 4px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #e2e8f0;
+  font-style: italic;
+}
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: #22c55e;
+  color: #1a1a2e;
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-weight: bold;
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}

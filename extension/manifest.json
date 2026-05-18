@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "LogicHover",
+  "version": "1.0.0",
+  "description": "Select any text for instant AI explanation using LangChain RAG + Gemma 4",
+  "permissions": ["activeTab", "storage", "scripting"],
+  "host_permissions": [
+    "http://localhost:8000/*",
+    "http://127.0.0.1:8000/*",
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["marked.min.js", "purify.min.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "LogicHover"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html",
+  "web_accessible_resources": [
+    {
+      "resources": ["graph.html", "graph.js", "d3.v7.min.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
